@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Programme 02 Validation</title>
+    <script>
+        function validateForm() {
+            let messages = [];
+
+            const username = document.getElementById("username").value;
+            if (username.length < 6 || username.length > 8) {
+                messages.push("Username not validated");
+            }
+
+            const pin = document.getElementById("pin").value;
+            const validatePinChecked = document.getElementById("validatePin").checked;
+            const alphanumericRegex = /^[a-zA-Z0-9]+$/;
+
+            if (validatePinChecked && pin === "") {
+                messages.push("Pin not validated");
+            } else if (pin !== "" && !alphanumericRegex.test(pin)) {
+                messages.push("Pin not validated");
+            }
+
+            const state = document.getElementById("state").value;
+            if (state === "") {
+                messages.push("States not validated");
+            }
+
+            const testMeChecked = document.getElementById("testMe").checked;
+            messages.push("Test me is " + (testMeChecked ? "checked" : "unchecked"));
+
+            const selectedDairy = document.querySelector('input[name="dairy"]:checked');
+            if (!selectedDairy) {
+                messages.push("Dairy option not validated");
+            }
+
+            document.getElementById("result").innerHTML = messages.join("<br>");
+        }
+    </script>
+</head>
+<body>
+    <h2>Form Validation</h2>
+    <form>
+        Username: <input type="text" id="username" /><br><br>
+        Pin: <input type="text" id="pin" /><br><br>
+        State:
+        <select id="state">
+            <option value="">--Select--</option>
+            <option value="Option01">Arunachal Pradesh</option>
+            <option value="Option02">Assam</option>
+            <option value="Option03">Bihar</option>
+            <option value="Option04">Chhattisgarh</option>
+            <option value="Option05">Goa</option>
+            <option value="Option06">Gujarat</option>
+            <option value="Option07">Haryana</option>
+            <option value="Option08">Himachal Pradesh</option>
+            <option value="Option09">Jharkhand</option>
+            <option value="Option10">Karnataka</option>
+            <option value="Option11">Kerala</option>
+            <option value="Option12">Madhya Pradesh</option>
+            <option value="Option13">Maharashtra</option>
+            <option value="Option14">Manipur</option>
+            <option value="Option15">Meghalaya</option>
+            <option value="Option16">Mizoram</option>
+            <option value="Option17">Nagaland</option>
+            <option value="Option18">Odisha</option>
+            <option value="Option19">Punjab</option>
+            <option value="Option20">Rajasthan</option>
+            <option value="Option21">Sikkim</option>
+            <option value="Option22">Tamil Nadu</option>
+            <option value="Option23">Telangana</option>
+            <option value="Option24">Tripura</option>
+            <option value="Option25">Uttar Pradesh</option>
+            <option value="Option26">Uttarakhand</option>
+            <option value="Option27">West Bengal</option>
+            <option value="Option28">Andaman and Nicobar Islands</option>
+            <option value="Option29">Chandigarh</option>
+        </select><br><br>
+
+        <input type="checkbox" id="validatePin" /> Validate Pin<br>
+        <input type="checkbox" id="testMe" /> Test me<br><br>
+
+        <h3>Enter your Favorite Dairy Product</h3>
+        <input type="radio" name="dairy" value="Milk" /> Milk<br />
+        <input type="radio" name="dairy" value="Butter" /> Butter<br />
+        <input type="radio" name="dairy" value="Cheese" /> Cheese<br /><br>
+
+        <button type="button" onclick="validateForm()">Check Form</button>
+    </form>
+
+    <div id="result" style="margin-top:20px; color:red;"></div>
+</body>
+</html>
